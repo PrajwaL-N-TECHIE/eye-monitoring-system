@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocular AI | Eye Disease Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Sidebar Controls -->
+        <div class="sidebar">
+            <h2>AI Controls</h2>
+            <p>Ensure good lighting. The AI will detect your eye automatically within the green box.</p>
+            
+            <button id="scanBtn" onclick="toggleScan()">Start Eye Scan</button>
+            <div id="status">System Ready</div>
+            
+            <a href="/download_report" id="dlBtn" class="btn-dl" style="display:none;">📄 Download PDF Report</a>
+        </div>
+
+        <!-- Main Video & Results Area -->
+        <div class="main-display">
+            <h1>AI Ocular Disease Detection</h1>
+            
+            <div class="video-wrapper">
+                <img src="{{ url_for('video_feed') }}" alt="Live Feed">
+                <div class="scan-line" id="scanLine" style="display:none;"></div>
+            </div>
+
+            <div class="result-panel" id="resultPanel" style="display:none;">
+                <div class="header-row">
+                    <h2 id="condition">Normal</h2>
+                    <span class="badge" id="conf">0%</span>
+                </div>
+                
+                <div class="info-group">
+                    <label>Clinical Diagnosis:</label>
+                    <p id="diagnosis">--</p>
+                </div>
+
+                <div class="info-group solution">
+                    <label>Recommendation:</label>
+                    <p id="solution">--</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
